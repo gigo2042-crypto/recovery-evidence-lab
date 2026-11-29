@@ -1,2 +1,16 @@
-# recovery-evidence-lab
-Recovery Evidence Lab v0.4 — synthetic experiments on pairwise constraints, posterior probability of system recoverability, and test selection under budget
+# Recovery Evidence Lab v0.4
+
+Синтетический прототип: выбор тестов восстановления при бюджете и попарных ограничениях совместимости эпох.
+
+- `model_v04.py` — модель, селекторы (naive / global_epoch / hard / soft), точный оракул, бенчмарк
+- `test_v04.py` — 15 тестов (формула проверена независимым перебором)
+- `results_v04.json` — результаты бенчмарка; `REPORT_v04.md` — анализ и ограничения
+
+```bash
+python -m unittest test_v04 -v
+python model_v04.py > results_v04.json   # ~40 с;  --quick для быстрого прогона
+```
+
+Все параметры синтетические; pI (вероятность скрытой интеграционной поломки при нарушении ограничения) — допущение.
+
+См. также историю версий: `REPORT_v02.md`, `REPORT_v03.md`, `REPORT_v04.md`.
